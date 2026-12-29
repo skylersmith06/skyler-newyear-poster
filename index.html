@@ -12,7 +12,7 @@
 <style>
   * { box-sizing: border-box; }
   :root{
-    --navy:#071633; --navy2:#0b2150; --line:rgba(255,215,120,.28);
+    --navy:#020617; --navy2:#0a1f4d; --line:rgba(255,215,120,.28);
     --gold:#ffd35c; --gold2:#f5a623; --red:#e01b2f; --red2:#b30d20;
     --ink:#ffffff; --muted:#c9d8ff; --ok:#3ddc84;
   }
@@ -20,7 +20,7 @@
   body{
     font-family:"Baloo 2",system-ui,sans-serif; color:var(--ink);
     background:
-      radial-gradient(900px 500px at 85% -5%, rgba(224,27,47,.35), transparent 60%),
+      radial-gradient(900px 500px at 85% -5%, rgba(245,197,66,.30), transparent 60%),
       radial-gradient(800px 520px at 0% 0%, rgba(46,110,255,.45), transparent 60%),
       linear-gradient(180deg,var(--navy2),var(--navy) 55%,#050f28);
     min-height:100vh;
@@ -43,13 +43,13 @@
   .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 16px 40px;}
   header{text-align:center;margin:6px 0 18px;}
   h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.05;font-weight:800;letter-spacing:.2px;}
-  h1 .merry{color:#ff4757;text-shadow:0 2px 0 #7a0a18,0 6px 24px rgba(255,71,87,.45);}
+  h1 .merry{color:#fff3c4;text-shadow:0 2px 0 #8a5a00,0 6px 28px rgba(255,211,92,.55);}
   h1 .xmas{color:var(--gold);text-shadow:0 2px 0 #8a5a00,0 6px 24px rgba(255,211,92,.4);}
   .sub{margin:8px auto 0;color:var(--muted);font-size:clamp(15px,2.6vw,18px);max-width:640px;}
   .inapp-note{
     display:none;margin:0 auto 16px;max-width:760px;text-align:center;
-    background:rgba(224,27,47,.16);border:1.5px solid rgba(255,120,130,.65);
-    border-radius:16px;padding:13px 16px;font-size:15.5px;line-height:1.55;color:#ffe3e6;
+    background:rgba(245,197,66,.14);border:1.5px solid rgba(255,211,92,.65);
+    border-radius:16px;padding:13px 16px;font-size:15.5px;line-height:1.55;color:#fff3c4;
   }
   .inapp-note.show{display:block;}
   .inapp-note b{color:#fff;}
@@ -59,7 +59,7 @@
     background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:22px;
     padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.45);
   }
-  .canvas-box{position:relative;border-radius:14px;overflow:hidden;line-height:0;background:#7a0714;}
+  .canvas-box{position:relative;border-radius:14px;overflow:hidden;line-height:0;background:#020617;}
   /* pan-y until a photo is loaded, so the page still scrolls when a
      finger starts on the poster; JS switches to none for dragging. */
   canvas#poster{position:relative;z-index:1;width:100%;height:auto;display:block;touch-action:pan-y;cursor:grab;}
@@ -89,10 +89,10 @@
   .upload-btn{
     display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
     min-height:58px;padding:12px 16px;border-radius:16px;text-align:center;
-    background:linear-gradient(180deg,#ff3b4e,var(--red2));color:#fff;
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#d9930d);color:#231600;
     font-size:19px;font-weight:800;letter-spacing:.2px;
     border:2px solid rgba(255,211,92,.75);
-    box-shadow:0 10px 26px rgba(224,27,47,.5);
+    box-shadow:0 10px 26px rgba(245,197,66,.45);
     user-select:none;pointer-events:none;
   }
   .upload-btn svg{flex:0 0 auto;}
@@ -178,9 +178,9 @@
   .save-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
     min-height:60px;padding:12px 26px;border-radius:16px;text-decoration:none;
-    background:linear-gradient(180deg,#ff3b4e,var(--red2));color:#fff;
+    background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#d9930d);color:#231600;
     font-size:20px;font-weight:800;border:2px solid rgba(255,211,92,.75);
-    box-shadow:0 10px 26px rgba(224,27,47,.5);
+    box-shadow:0 10px 26px rgba(245,197,66,.45);
   }
   /* Direct-download fallback under the main Save to Gallery button */
   .download-link{
@@ -533,17 +533,18 @@
     c.restore();
   }
 
-  function drawFirework(c,x,y,r,col){c.save();c.strokeStyle=col;c.lineWidth=4;c.lineCap='round';for(var i=0;i<16;i++){var a=i/16*Math.PI*2;c.beginPath();c.moveTo(x+Math.cos(a)*r*0.25,y+Math.sin(a)*r*0.25);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke();c.fillStyle=col;c.beginPath();c.arc(x+Math.cos(a)*(r+10),y+Math.sin(a)*(r+10),4,0,Math.PI*2);c.fill();}c.restore();}
+  function drawFirework(c,x,y,r,col){c.save();c.shadowColor=col;c.shadowBlur=18;c.strokeStyle=col;c.lineCap='round';for(var ring=0;ring<2;ring++){var rr2=r*(ring?0.55:1);c.lineWidth=ring?3:4.5;for(var i=0;i<20;i++){var a=(i/20+ring*0.025)*Math.PI*2;c.beginPath();c.moveTo(x+Math.cos(a)*rr2*0.18,y+Math.sin(a)*rr2*0.18);c.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2);c.stroke();c.fillStyle=col;c.beginPath();c.arc(x+Math.cos(a)*(rr2+12),y+Math.sin(a)*(rr2+12),ring?3:4.5,0,Math.PI*2);c.fill();}}c.fillStyle='#fff8dc';c.beginPath();c.arc(x,y,6,0,Math.PI*2);c.fill();c.restore();}
   function drawBackground(c, name){
     // Red Christmas gradient + warm glow
     var g = c.createLinearGradient(0, 0, SIZE, SIZE);
-    g.addColorStop(0, '#0a0a12');
-    g.addColorStop(0.45, '#241a05');
+    g.addColorStop(0, '#0a1f4d');
+    g.addColorStop(0.38, '#04102e');
+    g.addColorStop(0.72, '#020617');
     g.addColorStop(1, '#000000');
     c.fillStyle = g;
     c.fillRect(0, 0, SIZE, SIZE);
     var glow = c.createRadialGradient(400, 380, 60, 400, 380, 720);
-    glow.addColorStop(0, 'rgba(255,190,90,0.38)');
+    glow.addColorStop(0, 'rgba(255,190,90,0.42)');
     glow.addColorStop(1, 'rgba(255,190,90,0)');
     c.fillStyle = glow;
     c.fillRect(0, 0, SIZE, SIZE);
@@ -555,7 +556,7 @@
     // Vignette
     var vig = c.createRadialGradient(640, 640, 480, 640, 640, 980);
     vig.addColorStop(0, 'rgba(0,0,0,0)');
-    vig.addColorStop(1, 'rgba(40,0,6,0.5)');
+    vig.addColorStop(1, 'rgba(0,0,10,0.62)');
     c.fillStyle = vig;
     c.fillRect(0, 0, SIZE, SIZE);
 
@@ -563,7 +564,7 @@
     var rnd = seeded(20261225);
     for (var i=0;i<170;i++){
       var x = rnd()*SIZE, y = rnd()*SIZE, r = 1.5 + rnd()*3.6;
-      c.fillStyle = 'rgba(255,255,255,' + (0.35 + rnd()*0.6).toFixed(2) + ')';
+      c.fillStyle = (i%3===0?'rgba(255,211,92,':'rgba(255,255,255,') + (0.35 + rnd()*0.6).toFixed(2) + ')';
       c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.fill();
     }
     // Gold stars
@@ -571,7 +572,18 @@
       drawStar(c, 70 + rnd()*1140, 70 + rnd()*1140, 5 + rnd()*8, 'rgba(255,211,92,0.75)');
     }
 
-    drawLights(c);
+    // Confetti ribbons (gold / champagne / ice blue)
+    var confCols=['rgba(255,211,92,0.9)','rgba(255,243,196,0.9)','rgba(147,197,253,0.75)','rgba(245,166,35,0.9)'];
+    for (var cf=0;cf<110;cf++){c.save();c.translate(rnd()*SIZE,rnd()*SIZE);c.rotate(rnd()*Math.PI);c.fillStyle=confCols[cf%4];c.fillRect(-7,-2.5,14,5);c.restore();}
+    // Champagne bubbles rising
+    for (var bb=0;bb<70;bb++){var bx=60+rnd()*1160,by=420+rnd()*820,br=2+rnd()*7;c.strokeStyle='rgba(255,233,168,'+(0.25+rnd()*0.5).toFixed(2)+')';c.lineWidth=1.6;c.beginPath();c.arc(bx,by,br,0,Math.PI*2);c.stroke();c.fillStyle='rgba(255,255,255,0.7)';c.beginPath();c.arc(bx-br*0.35,by-br*0.35,Math.max(1,br*0.22),0,Math.PI*2);c.fill();}
+    // Soft gold bokeh
+    for (var bk=0;bk<22;bk++){var kx=rnd()*SIZE,ky=rnd()*SIZE,kr=18+rnd()*46;var kg=c.createRadialGradient(kx,ky,2,kx,ky,kr);kg.addColorStop(0,'rgba(255,211,92,0.20)');kg.addColorStop(1,'rgba(255,211,92,0)');c.fillStyle=kg;c.beginPath();c.arc(kx,ky,kr,0,Math.PI*2);c.fill();}
+    // Fireworks behind the text
+    drawFirework(c,150,150,105,'rgba(255,211,92,0.95)');
+    drawFirework(c,620,120,78,'rgba(147,197,253,0.85)');
+    drawFirework(c,1145,640,72,'rgba(255,211,92,0.8)');
+    drawFirework(c,90,760,66,'rgba(255,255,255,0.8)');
 
     // Gold double border
     c.save();
@@ -579,6 +591,7 @@
     rr(c, 26, 26, SIZE-52, SIZE-52, 30); c.stroke();
     c.strokeStyle = 'rgba(255,233,168,0.75)'; c.lineWidth = 2.5;
     rr(c, 44, 44, SIZE-88, SIZE-88, 22); c.stroke();
+    c.strokeStyle='rgba(245,197,66,0.45)';c.lineWidth=1.5;rr(c,58,58,SIZE-116,SIZE-116,18);c.stroke();
     [[26,26],[SIZE-26,26],[26,SIZE-26],[SIZE-26,SIZE-26]].forEach(function(p){
       var cg = c.createRadialGradient(p[0]-4, p[1]-4, 2, p[0], p[1], 15);
       cg.addColorStop(0, '#fff3c4'); cg.addColorStop(1, '#d9930d');
@@ -592,46 +605,53 @@
     c.save();
     c.textAlign = 'center'; c.textBaseline = 'middle';
     c.shadowColor = 'rgba(60,0,8,0.55)'; c.shadowBlur = 6; c.shadowOffsetY = 5;
-    fitFont(c, 'Happy', '400', 158, 'Yellowtail, "Brush Script MT", cursive', 600);
+    fitFont(c, 'Happy', '400', 132, 'Yellowtail, "Brush Script MT", cursive', 600);
     c.lineJoin = 'round';
     c.strokeStyle = '#000000'; c.lineWidth = 10;
-    c.strokeText('Happy', CX, 248);
-    var mg = c.createLinearGradient(0, 175, 0, 320);
+    c.strokeText('Happy', CX, 182);
+    var mg = c.createLinearGradient(0, 115, 0, 250);
     mg.addColorStop(0, '#fff3c4'); mg.addColorStop(0.55, '#ffd35c'); mg.addColorStop(1, '#f5a623');
     c.fillStyle = mg;
-    c.fillText('Happy', CX, 248);
+    c.fillText('Happy', CX, 182);
 
-    fitFont(c, 'New Year', '400', 140, 'Yellowtail, "Brush Script MT", cursive', 630);
+    fitFont(c, 'New Year', '400', 142, 'Yellowtail, "Brush Script MT", cursive', 630);
     c.strokeStyle = '#000000'; c.lineWidth = 10;
-    c.strokeText('New Year', CX, 382);
+    c.strokeText('New Year', CX, 305);
     c.fillStyle = '#ffffff';
-    c.fillText('New Year', CX, 382);
+    c.fillText('New Year', CX, 305);
     c.restore();
 
     // Divider with diamond
     c.save();
     c.strokeStyle = 'rgba(255,211,92,0.9)'; c.lineWidth = 3; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(150, 452); c.lineTo(360, 452); c.stroke();
-    c.beginPath(); c.moveTo(430, 452); c.lineTo(640, 452); c.stroke();
+    c.beginPath(); c.moveTo(150, 548); c.lineTo(360, 548); c.stroke();
+    c.beginPath(); c.moveTo(430, 548); c.lineTo(640, 548); c.stroke();
     c.fillStyle = '#ffd35c';
-    c.save(); c.translate(CX, 452); c.rotate(Math.PI/4); c.fillRect(-10, -10, 20, 20); c.restore();
+    c.save(); c.translate(CX, 548); c.rotate(Math.PI/4); c.fillRect(-10, -10, 20, 20); c.restore();
     c.restore();
 
     c.save();
     c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.font = '600 43px "Baloo 2", sans-serif';
+    c.shadowColor = 'rgba(245,197,66,0.75)'; c.shadowBlur = 34; c.shadowOffsetY = 6;
+    fitFont(c, '2027', '800', 196, '"Baloo 2", sans-serif', 620);
+    c.lineJoin='round'; c.strokeStyle='#3a2400'; c.lineWidth=12;
+    c.strokeText('2027', CX, 452);
+    var yg=c.createLinearGradient(0,360,0,545);
+    yg.addColorStop(0,'#fffbe6');yg.addColorStop(0.35,'#ffe9a8');yg.addColorStop(0.62,'#f5c542');yg.addColorStop(1,'#b97a06');
+    c.fillStyle=yg; c.fillText('2027', CX, 452);
+    c.shadowColor='rgba(0,0,0,0.6)';c.shadowBlur=4;c.shadowOffsetY=3;
+    c.font = '600 40px "Baloo 2", sans-serif';
     c.fillStyle = '#ffe9a8';
-    c.shadowColor = 'rgba(60,0,8,0.5)'; c.shadowBlur = 4; c.shadowOffsetY = 3;
-    c.fillText('2027 - to my dear customer', CX, 508);
+    c.fillText('to my dear customer', CX, 588);
     c.restore();
 
     // Customer name between two hearts
-    drawHeart(c, 128, 592, 30);
-    drawHeart(c, 662, 592, 30);
+    drawHeart(c, 128, 652, 28);
+    drawHeart(c, 662, 652, 28);
     c.save();
     c.textAlign = 'center'; c.textBaseline = 'middle';
     var nameSize = fitFont(c, name, '400', 112, 'Yellowtail, "Brush Script MT", cursive', 440);
-    c.translate(CX, 598); c.rotate(-0.025);
+    c.translate(CX, 658); c.rotate(-0.025);
     c.shadowColor = 'rgba(60,0,8,0.55)'; c.shadowBlur = 6; c.shadowOffsetY = 5;
     c.lineJoin = 'round';
     c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(6, nameSize*0.12);
@@ -646,8 +666,8 @@
     c.strokeStyle = '#ffd35c'; c.lineWidth = 6; c.lineCap = 'round';
     c.shadowColor = 'rgba(60,0,8,0.4)'; c.shadowBlur = 3;
     c.beginPath();
-    c.moveTo(240, 662);
-    c.quadraticCurveTo(CX, 684, 552, 648);
+    c.moveTo(240, 718);
+    c.quadraticCurveTo(CX, 740, 552, 704);
     c.stroke();
     c.restore();
 
@@ -656,14 +676,14 @@
     c.font = '400 66px Yellowtail, "Brush Script MT", cursive';
     c.fillStyle = '#ffe9a8';
     c.shadowColor = 'rgba(60,0,8,0.5)'; c.shadowBlur = 4; c.shadowOffsetY = 3;
-    c.fillText('With Love', CX, 730);
+    c.fillText('With Love', CX, 782);
     fitFont(c, 'Skyler Smith', '800', 58, '"Baloo 2", sans-serif', 560);
     c.strokeStyle = '#000000'; c.lineWidth = 8; c.lineJoin = 'round';
-    c.strokeText('Skyler Smith', CX, 806);
-    var sg = c.createLinearGradient(0, 776, 0, 836);
+    c.strokeText('Skyler Smith', CX, 852);
+    var sg = c.createLinearGradient(0, 822, 0, 882);
     sg.addColorStop(0, '#fff3c4'); sg.addColorStop(1, '#f5a623');
     c.fillStyle = sg;
-    c.fillText('Skyler Smith', CX, 806);
+    c.fillText('Skyler Smith', CX, 852);
     c.restore();
 
     // Fireworks, bottom-left
@@ -672,6 +692,8 @@
     drawFirework(c,545,985,60,'rgba(255,180,60,0.95)');
     drawFirework(c,110,140,55,'rgba(255,211,92,0.8)');
     drawFirework(c,1130,130,65,'rgba(255,255,255,0.85)');
+    drawFirework(c,700,930,58,'rgba(147,197,253,0.85)');
+    drawFirework(c,250,1120,52,'rgba(255,243,196,0.9)');
 
     /* ----- Gold photo frame (right) ----- */
     c.save();
@@ -685,9 +707,10 @@
     c.save();
     c.strokeStyle = 'rgba(122,74,0,0.65)'; c.lineWidth = 3;
     rr(c, FRAME.x+7, FRAME.y+7, FRAME.w-14, FRAME.h-14, FRAME.r-6); c.stroke();
+    c.strokeStyle='rgba(255,243,196,0.9)';c.lineWidth=2;rr(c,FRAME.x+14,FRAME.y+14,FRAME.w-28,FRAME.h-28,FRAME.r-10);c.stroke();
     // Empty-frame interior (photo covers this once uploaded)
     var ig = c.createLinearGradient(INNER.x, INNER.y, INNER.x, INNER.y+INNER.h);
-    ig.addColorStop(0, '#171208'); ig.addColorStop(1, '#050505');
+    ig.addColorStop(0, '#0a1f4d'); ig.addColorStop(1, '#020617');
     c.fillStyle = ig;
     rr(c, INNER.x, INNER.y, INNER.w, INNER.h, INNER.r); c.fill();
     c.clip();
@@ -707,13 +730,13 @@
     [[FRAME.x+6, FRAME.y+6],[FRAME.x+FRAME.w-6, FRAME.y+6],
      [FRAME.x+6, FRAME.y+FRAME.h-6],[FRAME.x+FRAME.w-6, FRAME.y+FRAME.h-6]].forEach(function(p){
       var rg2 = c.createRadialGradient(p[0]-3, p[1]-3, 2, p[0], p[1], 13);
-      rg2.addColorStop(0, '#ffb3ba'); rg2.addColorStop(1, '#b30d20');
+      rg2.addColorStop(0, '#fffbe6'); rg2.addColorStop(1, '#d9930d');
       c.fillStyle = rg2;
       c.beginPath(); c.arc(p[0], p[1], 12, 0, Math.PI*2); c.fill();
     });
     c.save();
     c.translate(FRAME.x + FRAME.w/2, FRAME.y - 4);
-    c.fillStyle = '#241a05';
+    c.fillStyle = '#f5c542';
     c.strokeStyle = 'rgba(255,255,255,0.7)'; c.lineWidth = 2.5;
     c.shadowColor = 'rgba(60,0,8,0.5)'; c.shadowBlur = 6; c.shadowOffsetY = 4;
     c.beginPath(); c.ellipse(-34, 0, 38, 21, -0.45, 0, Math.PI*2); c.fill(); c.stroke();
@@ -742,7 +765,7 @@
     rr(c, 86, 1026, 796, 72, 36); c.stroke();
     c.textAlign = 'center'; c.textBaseline = 'middle';
     fitFont(c, 'Join Now with 100% SIGNUP BONUS', '800', 52, '"Baloo 2", sans-serif', 756);
-    c.fillStyle = '#7a0714';
+    c.fillStyle = '#071633';
     c.fillText('Join Now with 100% SIGNUP BONUS', 484, 1064);
     c.restore();
 
@@ -856,7 +879,7 @@
     c.fillStyle = 'rgba(255,211,92,0.97)';
     c.strokeStyle = 'rgba(255,255,255,0.9)'; c.lineWidth = 2.5;
     rr(c, x, y, tw, 60, 30); c.fill(); c.stroke();
-    c.fillStyle = '#7a0714'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#071633'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(label, FRAME_CX, y + 32);
     fitFont(c, 'Customer photo goes here', '600', 26, '"Baloo 2", sans-serif', INNER.w - 44);
     c.fillStyle = '#ffe9a8';
